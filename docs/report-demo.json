@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:38:54",
+  "generated_at": "2026-12-09T13:42:22",
   "board": {
     "name": "prompt-badge-4layer",
     "parts": 294,
@@ -11,29 +11,11 @@
     "source": "json",
     "pins": 15
   },
-  "source": {
-    "root": "D:\\stm32daima\\UART_DMA_RINGBUF",
-    "files": 16,
-    "uart_inits": [
-      "USART1",
-      "USART2",
-      "USART3"
-    ],
-    "receive_active": {
-      "USART1": 2
-    },
-    "receive_commented": {
-      "USART1": 2
-    },
-    "callbacks": [],
-    "rearms": [],
-    "has_fputc": false
-  },
+  "source": null,
   "summary": {
-    "fatal": 4,
-    "low": 2
+    "fatal": 4
   },
-  "total": 6,
+  "total": 4,
   "issues": [
     {
       "rule": "R4",
@@ -94,34 +76,6 @@
         "固件：GPIO_Output",
         "网表：U1.42 属于网络 SCL1（共 3 个引脚）"
       ]
-    },
-    {
-      "rule": "R2",
-      "severity": "low",
-      "title": "USART2 已初始化，但没有任何启动接收的调用",
-      "designator": "",
-      "pin": "",
-      "gpio": "",
-      "net": "",
-      "firmware": "USART2",
-      "message": "如果这个串口只用于发送，可以忽略；否则收不到数据。",
-      "evidence": [
-        "Core\\Src\\main.c:136 MX_USART2_UART_Init();"
-      ]
-    },
-    {
-      "rule": "R2",
-      "severity": "low",
-      "title": "USART3 已初始化，但没有任何启动接收的调用",
-      "designator": "",
-      "pin": "",
-      "gpio": "",
-      "net": "",
-      "firmware": "USART3",
-      "message": "如果这个串口只用于发送，可以忽略；否则收不到数据。",
-      "evidence": [
-        "Core\\Src\\main.c:137 MX_USART3_UART_Init();"
-      ]
     }
   ],
   "rules": [
@@ -136,6 +90,18 @@
     {
       "id": "R3",
       "name": "回调未重新装载"
+    },
+    {
+      "id": "R5",
+      "name": "I2C 上拉缺失或越界"
+    },
+    {
+      "id": "R1",
+      "name": "复位/启动脚电平不定"
+    },
+    {
+      "id": "R6",
+      "name": "中断内阻塞调用"
     }
   ]
 }
