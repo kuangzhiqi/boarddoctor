@@ -260,7 +260,7 @@ def rule_r1_reset_boot(board: Board, fw: FirmwareModel) -> list[Issue]:
     issues: list[Issue] = []
 
     nrst = board.net("NRST")
-    if nrst and len(nrst.pins) >= 2:
+    if nrst and nrst.pins:
         if not electrical.pullups(board, "NRST"):
             issues.append(
                 Issue(
@@ -285,7 +285,7 @@ def rule_r1_reset_boot(board: Board, fw: FirmwareModel) -> list[Issue]:
             )
 
     boot0 = board.net("BOOT0")
-    if boot0 and len(boot0.pins) >= 2:
+    if boot0 and boot0.pins:
         ups = electrical.pullups(board, "BOOT0")
         downs = electrical.pulldowns(board, "BOOT0")
         if not ups and not downs:
