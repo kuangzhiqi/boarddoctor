@@ -1,0 +1,16 @@
+{
+  "schema": "boarddoctor/firmware@1",
+  "mcu": "U1",
+  "device": "STM32F103RCT6",
+  "note": "案例 A 正例：与 tests/fixtures/case_a/board.json 完全匹配，应当 0 报错。",
+  "peripherals": ["USART1", "I2C1", "SWD"],
+  "pins": {
+    "PA9": { "signal": "USART1_RX", "mode": "Asynchronous" },
+    "PA10": { "signal": "USART1_TX", "mode": "Asynchronous" },
+    "PB6": { "signal": "I2C1_SCL", "mode": "I2C" },
+    "PB7": { "signal": "I2C1_SDA", "mode": "I2C" },
+    "PC13": { "signal": "GPIO_Output", "mode": "GPIO", "label": "LED" },
+    "PD0": { "signal": "RCC_OSC_IN", "mode": "HSE-External-Oscillator" },
+    "PD1": { "signal": "RCC_OSC_OUT", "mode": "HSE-External-Oscillator" }
+  }
+}

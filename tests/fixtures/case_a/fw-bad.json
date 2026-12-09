@@ -1,0 +1,13 @@
+{
+  "schema": "boarddoctor/firmware@1",
+  "mcu": "U1",
+  "device": "STM32F103RCT6",
+  "note": "案例 B 变体：把板上的 USB 串口两脚当成普通 LED 用，应报 2 条 fatal。",
+  "faults": ["PA9/PA10 在板上接的是 USB 转串口，固件却配成普通输出"],
+  "pins": {
+    "PA9": { "signal": "GPIO_Output", "mode": "GPIO", "label": "LED1" },
+    "PA10": { "signal": "GPIO_Output", "mode": "GPIO", "label": "LED2" },
+    "PB6": { "signal": "I2C1_SCL", "mode": "I2C" },
+    "PB7": { "signal": "I2C1_SDA", "mode": "I2C" }
+  }
+}

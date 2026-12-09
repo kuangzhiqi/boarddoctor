@@ -1,0 +1,10 @@
+{
+  "schema": "boarddoctor/firmware@1",
+  "mcu": "U1",
+  "device": "STM32F103RCT6",
+  "note": "用于测试「固件启用了外设但板上没接」这条分支。",
+  "pins": {
+    "PB6": { "signal": "I2C1_SCL", "mode": "I2C" },
+    "PB7": { "signal": "I2C1_SDA", "mode": "I2C" }
+  }
+}

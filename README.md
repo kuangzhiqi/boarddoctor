@@ -33,7 +33,9 @@ boarddoctor 就是干这个的：先把 `.eprj3` 变成"器件—网络—引脚
 | `boarddoctor model validate X.json` 校验电气模型 | ✅ 可用 |
 | `.eprj3` → 网表（经 lceda-pro CLI） | ✅ 可用 |
 | 网表 → `board.json` 电气模型 | ✅ 可用 |
-| 六条规则检查 | ⬜ W5–W6 |
+| CubeMX `.ioc` 解析 | ✅ 可用 |
+| R4 引脚功能冲突检查 | ✅ 可用 |
+| R1/R2/R3/R5/R6 | ⬜ W5–W6 |
 | `.ioc` 补丁生成 | ⬜ W7 |
 | MCP 服务 | ⬜ W7 |
 

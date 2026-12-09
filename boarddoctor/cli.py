@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import SCHEMA, __version__, eda, ioc as ioc_mod, netlist
+from . import SCHEMA, __version__, eda, firmware, ioc as ioc_mod, netlist, rules
 from .model import Board, validate
 
 EXIT_OK = 0
@@ -138,6 +138,33 @@ def _cmd_firmware_ioc(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_check(args: argparse.Namespace) -> int:
+    board = Board.load(args.board)
+    fw = firmware.load_firmware(args.firmware)
+    issues = rules.run_all(board, fw)
+
+    print(f"板子  : {board.name}（{len(board.parts)} 器件 / {len(board.nets)} 网络）")
+    print(f"固件  : {fw.device or '未知器件'}（{len(fw.pins)} 个引脚配置，来源 {fw.source}）")
+    print()
+
+    if not issues:
+        print("未发现问题 ✅")
+        return EXIT_OK
+
+    for index, issue in enumerate(issues, 1):
+        print(f"[{index}] {issue.severity.upper():6} {issue.rule}  {issue.title}")
+        if issue.message:
+            print(f"      {issue.message}")
+        for line in issue.evidence:
+            print(f"      · {line}")
+        print()
+
+    counts = rules.count_by_severity(issues)
+    summary = "，".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: rules.SEVERITY_ORDER.get(kv[0], 9)))
+    print(f"共 {len(issues)} 条：{summary}")
+    return EXIT_FINDINGS
+
+
 def _not_implemented(command: str, milestone: str) -> int:
     print(f"'{command}' 还没实现（计划 {milestone}）。")
     print("当前可用命令：doctor / model validate")
@@ -175,9 +202,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ioc.add_argument("file")
     p_ioc.set_defaults(func=_cmd_firmware_ioc)
 
-    p_check = sub.add_parser("check", help="（W5–W6）跑规则检查")
-    p_check.add_argument("project")
-    p_check.set_defaults(func=lambda _a: _not_implemented("check", "W5–W6"))
+    p_check = sub.add_parser("check", help="跑规则检查（板子 + 固件）")
+    p_check.add_argument("board", help="board.json")
+    p_check.add_argument("--firmware", required=True, help=".ioc 或 firmware.json")
+    p_check.set_defaults(func=_cmd_check)
 
     p_mcp = sub.add_parser("mcp", help="（W7）启动 MCP 服务")
     p_mcp.set_defaults(func=lambda _a: _not_implemented("mcp", "W7"))
