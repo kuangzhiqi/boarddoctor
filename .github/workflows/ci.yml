@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI 冒烟
+        run: |
+          python -m boarddoctor --version
+          python -m boarddoctor model validate tests\fixtures\case_a\board.json
+
+      - name: 案例 A（应当 0 误报，退出码 0）
+        run: python -m boarddoctor check tests\fixtures\case_a\board.json --firmware tests\fixtures\case_a\fw-ok.json
+
+      - name: 案例 B（应当报错，退出码 1）
+        run: |
+          python -m boarddoctor check tests\fixtures\case_a\board.json --firmware tests\fixtures\case_a\fw-bad.json
+          if ($LASTEXITCODE -ne 1) { exit 1 }
