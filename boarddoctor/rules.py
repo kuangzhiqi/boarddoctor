@@ -14,6 +14,7 @@ from typing import Callable
 
 from .firmware import FirmwareModel
 from .model import Board
+from .source import SourceModel
 
 # 看起来像"总线/专用功能"的网络名。GPIO 挂在这些网络上基本就是配错了。
 _BUS_RE = re.compile(
@@ -136,15 +137,86 @@ def rule_r4_pin_conflict(board: Board, fw: FirmwareModel) -> list[Issue]:
     return issues
 
 
-RULES: list[tuple[str, str, Callable[[Board, FirmwareModel], list[Issue]]]] = [
+def rule_r2_uart_not_started(board: Board, fw: FirmwareModel, src: SourceModel) -> list[Issue]:
+    """R2：串口初始化了，但没有任何一处启动接收。"""
+
+    issues: list[Issue] = []
+
+    for instance, where in sorted(src.uart_inits.items()):
+        if src.receive_active.get(instance):
+            continue
+
+        commented = src.receive_commented.get(instance) or []
+        if commented:
+            issues.append(
+                Issue(
+                    rule="R2",
+                    severity="high",
+                    title=f"{instance} 的接收调用被注释掉了",
+                    firmware=instance,
+                    message=(
+                        "代码里能找到 HAL_UART_Receive_IT 之类，但整行被注释；"
+                        "编译后会当成没写，现象就是板上电后串口一直没反应。"
+                    ),
+                    evidence=[f"{where}", *(str(c) for c in commented[:3])],
+                )
+            )
+        else:
+            issues.append(
+                Issue(
+                    rule="R2",
+                    severity="low",
+                    title=f"{instance} 已初始化，但没有任何启动接收的调用",
+                    firmware=instance,
+                    message="如果这个串口只用于发送，可以忽略；否则收不到数据。",
+                    evidence=[f"{where}"],
+                )
+            )
+    return issues
+
+
+def rule_r3_callback_not_rearmed(board: Board, fw: FirmwareModel, src: SourceModel) -> list[Issue]:
+    """R3：接收回调里没有重新启动接收，只能收一次。"""
+
+    issues: list[Issue] = []
+    for callback in src.callbacks:
+        if callback.rearms:
+            continue
+        issues.append(
+            Issue(
+                rule="R3",
+                severity="high",
+                title="接收回调里没有重新启动接收，只能收到一次数据",
+                message=(
+                    "HAL 的单字节接收是「一次性」的：进一次回调就停了。"
+                    "回调末尾没有重新调用 HAL_UART_Receive_IT，第二次发数据就没反应。"
+                ),
+                evidence=[f"{callback.file}:{callback.line} {callback.name}"],
+            )
+        )
+    return issues
+
+
+RULES: list[tuple[str, str, Callable[..., list[Issue]]]] = [
     ("R4", "引脚功能冲突", rule_r4_pin_conflict),
+    ("R2", "串口未启动接收", rule_r2_uart_not_started),
+    ("R3", "回调未重新装载", rule_r3_callback_not_rearmed),
 ]
 
 
-def run_all(board: Board, fw: FirmwareModel) -> list[Issue]:
+def run_all(
+    board: Board,
+    fw: FirmwareModel,
+    src: SourceModel | None = None,
+) -> list[Issue]:
     issues: list[Issue] = []
-    for _rule_id, _name, func in RULES:
-        issues.extend(func(board, fw))
+    for rule_id, _name, func in RULES:
+        if rule_id in ("R2", "R3"):
+            if src is None:
+                continue
+            issues.extend(func(board, fw, src))
+        else:
+            issues.extend(func(board, fw))
     issues.sort(key=lambda i: (i.order, i.gpio))
     return issues
 

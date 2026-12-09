@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import SCHEMA, __version__, eda, firmware, ioc as ioc_mod, netlist, rules
+from . import SCHEMA, __version__, eda, firmware, ioc as ioc_mod, netlist, rules, source
 from .model import Board, validate
 
 EXIT_OK = 0
@@ -141,10 +141,13 @@ def _cmd_firmware_ioc(args: argparse.Namespace) -> int:
 def _cmd_check(args: argparse.Namespace) -> int:
     board = Board.load(args.board)
     fw = firmware.load_firmware(args.firmware)
-    issues = rules.run_all(board, fw)
+    src = source.load_source(args.source) if args.source else None
+    issues = rules.run_all(board, fw, src)
 
     print(f"板子  : {board.name}（{len(board.parts)} 器件 / {len(board.nets)} 网络）")
     print(f"固件  : {fw.device or '未知器件'}（{len(fw.pins)} 个引脚配置，来源 {fw.source}）")
+    if src is not None:
+        print(f"源码  : {src.root}（{len(src.files)} 个文件）")
     print()
 
     if not issues:
@@ -205,6 +208,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_check = sub.add_parser("check", help="跑规则检查（板子 + 固件）")
     p_check.add_argument("board", help="board.json")
     p_check.add_argument("--firmware", required=True, help=".ioc 或 firmware.json")
+    p_check.add_argument("--source", help="固件源码目录（可选，启用 R2/R3）")
     p_check.set_defaults(func=_cmd_check)
 
     p_mcp = sub.add_parser("mcp", help="（W7）启动 MCP 服务")
