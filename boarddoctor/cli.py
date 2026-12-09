@@ -18,7 +18,18 @@ import json
 import sys
 from pathlib import Path
 
-from . import SCHEMA, __version__, eda, firmware, ioc as ioc_mod, netlist, rules, source
+from . import (
+    SCHEMA,
+    __version__,
+    eda,
+    firmware,
+    ioc as ioc_mod,
+    mcp_server,
+    netlist,
+    report,
+    rules,
+    source,
+)
 from .model import Board, validate
 
 EXIT_OK = 0
@@ -165,6 +176,13 @@ def _cmd_check(args: argparse.Namespace) -> int:
     counts = rules.count_by_severity(issues)
     summary = "，".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: rules.SEVERITY_ORDER.get(kv[0], 9)))
     print(f"共 {len(issues)} 条：{summary}")
+
+    if args.report or args.json:
+        md_path = args.report or "report.md"
+        md_file, json_file = report.write_reports(
+            board, fw, issues, src, md_path, args.json
+        )
+        print(f"报告已写入：{md_file}" + (f"，{json_file}" if json_file else ""))
     return EXIT_FINDINGS
 
 
@@ -209,10 +227,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument("board", help="board.json")
     p_check.add_argument("--firmware", required=True, help=".ioc 或 firmware.json")
     p_check.add_argument("--source", help="固件源码目录（可选，启用 R2/R3）")
+    p_check.add_argument("--report", nargs="?", const="report.md", help="同时输出 markdown 报告")
+    p_check.add_argument("--json", nargs="?", const="report.json", help="同时输出 JSON 报告")
     p_check.set_defaults(func=_cmd_check)
 
-    p_mcp = sub.add_parser("mcp", help="（W7）启动 MCP 服务")
-    p_mcp.set_defaults(func=lambda _a: _not_implemented("mcp", "W7"))
+    p_mcp = sub.add_parser("mcp", help="启动 MCP 服务（stdio）")
+    p_mcp.set_defaults(func=lambda _a: mcp_server.serve())
 
     return parser
 

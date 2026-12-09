@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-09T13:38:54",
+  "board": {
+    "name": "prompt-badge-4layer",
+    "parts": 294,
+    "nets": 74,
+    "mcu": "U1"
+  },
+  "firmware": {
+    "device": "CH32V203C8T6",
+    "source": "json",
+    "pins": 15
+  },
+  "source": {
+    "root": "D:\\stm32daima\\UART_DMA_RINGBUF",
+    "files": 16,
+    "uart_inits": [
+      "USART1",
+      "USART2",
+      "USART3"
+    ],
+    "receive_active": {
+      "USART1": 2
+    },
+    "receive_commented": {
+      "USART1": 2
+    },
+    "callbacks": [],
+    "rearms": [],
+    "has_fputc": false
+  },
+  "summary": {
+    "fatal": 4,
+    "low": 2
+  },
+  "total": 6,
+  "issues": [
+    {
+      "rule": "R4",
+      "severity": "fatal",
+      "title": "PA11 被配成普通 GPIO，但板上接的是 USB_DM",
+      "designator": "U1",
+      "pin": "U1.32",
+      "gpio": "PA11",
+      "net": "USB_DM",
+      "firmware": "GPIO_Output",
+      "message": "这条线在板上是 USB_DM，属于专用功能或总线；固件把它当 GPIO_Output 用会直接失效，或者把总线拉死。",
+      "evidence": [
+        "固件：GPIO_Output",
+        "网表：U1.32 属于网络 USB_DM（共 3 个引脚）"
+      ]
+    },
+    {
+      "rule": "R4",
+      "severity": "fatal",
+      "title": "PA13 被配成普通 GPIO，但板上接的是 SWDIO",
+      "designator": "U1",
+      "pin": "U1.34",
+      "gpio": "PA13",
+      "net": "SWDIO",
+      "firmware": "GPIO_Output",
+      "message": "这条线在板上是 SWDIO，属于专用功能或总线；固件把它当 GPIO_Output 用会直接失效，或者把总线拉死。",
+      "evidence": [
+        "固件：GPIO_Output",
+        "网表：U1.34 属于网络 SWDIO（共 2 个引脚）"
+      ]
+    },
+    {
+      "rule": "R4",
+      "severity": "fatal",
+      "title": "PB13 被配成普通 GPIO，但板上接的是 IMU_SCK",
+      "designator": "U1",
+      "pin": "U1.26",
+      "gpio": "PB13",
+      "net": "IMU_SCK",
+      "firmware": "GPIO_Input",
+      "message": "这条线在板上是 IMU_SCK，属于专用功能或总线；固件把它当 GPIO_Input 用会直接失效，或者把总线拉死。",
+      "evidence": [
+        "固件：GPIO_Input",
+        "网表：U1.26 属于网络 IMU_SCK（共 2 个引脚）"
+      ]
+    },
+    {
+      "rule": "R4",
+      "severity": "fatal",
+      "title": "PB6 被配成普通 GPIO，但板上接的是 SCL1",
+      "designator": "U1",
+      "pin": "U1.42",
+      "gpio": "PB6",
+      "net": "SCL1",
+      "firmware": "GPIO_Output",
+      "message": "这条线在板上是 SCL1，属于专用功能或总线；固件把它当 GPIO_Output 用会直接失效，或者把总线拉死。",
+      "evidence": [
+        "固件：GPIO_Output",
+        "网表：U1.42 属于网络 SCL1（共 3 个引脚）"
+      ]
+    },
+    {
+      "rule": "R2",
+      "severity": "low",
+      "title": "USART2 已初始化，但没有任何启动接收的调用",
+      "designator": "",
+      "pin": "",
+      "gpio": "",
+      "net": "",
+      "firmware": "USART2",
+      "message": "如果这个串口只用于发送，可以忽略；否则收不到数据。",
+      "evidence": [
+        "Core\\Src\\main.c:136 MX_USART2_UART_Init();"
+      ]
+    },
+    {
+      "rule": "R2",
+      "severity": "low",
+      "title": "USART3 已初始化，但没有任何启动接收的调用",
+      "designator": "",
+      "pin": "",
+      "gpio": "",
+      "net": "",
+      "firmware": "USART3",
+      "message": "如果这个串口只用于发送，可以忽略；否则收不到数据。",
+      "evidence": [
+        "Core\\Src\\main.c:137 MX_USART3_UART_Init();"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R4",
+      "name": "引脚功能冲突"
+    },
+    {
+      "id": "R2",
+      "name": "串口未启动接收"
+    },
+    {
+      "id": "R3",
+      "name": "回调未重新装载"
+    }
+  ]
+}
