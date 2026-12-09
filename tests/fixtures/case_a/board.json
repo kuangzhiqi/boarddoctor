@@ -1,7 +1,18 @@
 {
-  "schema": "boarddoctor/board@1",
+  "schema": "boarddoctor/board@2",
   "name": "stm32f103-mini",
   "mcu": "U1",
+  "pin_names": {
+    "U1.2": "PC13",
+    "U1.5": "PD0",
+    "U1.6": "PD1",
+    "U1.7": "NRST",
+    "U1.42": "PA9",
+    "U1.43": "PA10",
+    "U1.58": "PB6",
+    "U1.59": "PB7",
+    "U1.60": "BOOT0"
+  },
   "source": {
     "note": "示例板：STM32F103RCT6 + USB转串口 + OLED 接口 + 8MHz 晶振 + 复位/BOOT 电路。字段是 W3 之前的人工构造，用于锁定数据契约，不是从 .eprj3 导出的真实数据。"
   },

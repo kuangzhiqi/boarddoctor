@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-SCHEMA = "boarddoctor/board@1"
+SCHEMA = "boarddoctor/board@2"
 
 
 @dataclass
@@ -58,6 +58,8 @@ class Board:
     mcu: str = ""
     parts: list[Part] = field(default_factory=list)
     nets: list[Net] = field(default_factory=list)
+    # "U1.42" -> "PA13"：来自网表的引脚名，用于和 CubeMX 的 .ioc 对齐
+    pin_names: dict[str, str] = field(default_factory=dict)
     source: dict[str, Any] = field(default_factory=dict)
 
     # ---------- 查询 ----------
@@ -100,6 +102,16 @@ class Board:
             ],
         }
 
+    def pin_names_for(self, designator: str) -> dict[str, str]:
+        """某个器件下 "引脚号 -> GPIO 名"，如 {"42": "PA9"}。"""
+
+        prefix = designator + "."
+        out: dict[str, str] = {}
+        for key, value in self.pin_names.items():
+            if key.startswith(prefix):
+                out[key[len(prefix):]] = value
+        return out
+
     # ---------- 序列化 ----------
 
     def to_dict(self) -> dict[str, Any]:
@@ -108,6 +120,7 @@ class Board:
             "name": self.name,
             "mcu": self.mcu,
             "source": self.source,
+            "pin_names": self.pin_names,
             "parts": [
                 {
                     "designator": p.designator,
@@ -128,6 +141,7 @@ class Board:
         board = cls(
             name=data.get("name", ""),
             mcu=data.get("mcu", ""),
+            pin_names=data.get("pin_names", {}),
             source=data.get("source", {}),
         )
         for item in data.get("parts", []):

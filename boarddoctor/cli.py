@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import SCHEMA, __version__, eda, netlist
+from . import SCHEMA, __version__, eda, ioc as ioc_mod, netlist
 from .model import Board, validate
 
 EXIT_OK = 0
@@ -122,6 +122,22 @@ def _cmd_model_build(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_firmware_ioc(args: argparse.Namespace) -> int:
+    project = ioc_mod.load_ioc(args.file)
+    info = ioc_mod.summary(project)
+    print(f"工程     : {info['project']}")
+    print(f"MCU      : {info['mcu']}  ({info['package']})")
+    print(f"工具链   : {info['toolchain']}")
+    print(f"引脚数   : {info['pins']}")
+    print(f"外设     : {info['peripherals']}")
+    print(f"优先级组 : {info['priority_group']}")
+    print(f"纯 GPIO  : {info['gpio']}")
+    print("复用引脚 :")
+    for item in info["peripheral_pins"]:
+        print(f"  {item}")
+    return EXIT_OK
+
+
 def _not_implemented(command: str, milestone: str) -> int:
     print(f"'{command}' 还没实现（计划 {milestone}）。")
     print("当前可用命令：doctor / model validate")
@@ -152,6 +168,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("-o", "--output", default="board.json")
     p_build.add_argument("--name", default="")
     p_build.set_defaults(func=_cmd_model_build)
+
+    p_fw = sub.add_parser("firmware", help="固件工程相关操作")
+    fw_sub = p_fw.add_subparsers(dest="firmware_command", required=True)
+    p_ioc = fw_sub.add_parser("ioc", help="解析 CubeMX .ioc 并打印引脚配置")
+    p_ioc.add_argument("file")
+    p_ioc.set_defaults(func=_cmd_firmware_ioc)
 
     p_check = sub.add_parser("check", help="（W5–W6）跑规则检查")
     p_check.add_argument("project")

@@ -46,6 +46,16 @@ POWER_NAMES = {
 
 _POWER_PATTERN = re.compile(r"^(\+?\d+V\d*|\+?\d+\.\d+V|VCC\d*|VDD\d*|VSS\d*)$", re.IGNORECASE)
 
+# 形如 "PA13" / "PB6"，也可能藏在 "PA13/SWDIO"、"OSC_IN/PD0" 里
+_PORT_PIN_PATTERN = re.compile(r"\b(P[A-K]\d{1,2})\b")
+
+
+def port_pin_of(pin_name: str) -> str:
+    """从网表的引脚名里抠出 GPIO 名（PA13），抠不出返回空串。"""
+
+    match = _PORT_PIN_PATTERN.search(pin_name or "")
+    return match.group(1) if match else ""
+
 
 def is_power_net(name: str) -> bool:
     if not name:
@@ -96,6 +106,7 @@ def from_jlc_netlist(
 
     parts: list[Part] = []
     net_pins: dict[str, list[str]] = defaultdict(list)
+    pin_names: dict[str, str] = {}
     seen: set[str] = set()
 
     for key, comp in components.items():
@@ -119,7 +130,11 @@ def from_jlc_netlist(
 
         pin_map = (comp or {}).get("pinInfoMap") or {}
         for pin_no, pin in pin_map.items():
-            net_name = str((pin or {}).get("net") or "")
+            pin = pin or {}
+            gpio = port_pin_of(str(pin.get("name") or ""))
+            if gpio:
+                pin_names[f"{designator}.{pin_no}"] = gpio
+            net_name = str(pin.get("net") or "")
             if not net_name:
                 continue
             net_pins[net_name].append(f"{designator}.{pin_no}")
@@ -140,6 +155,7 @@ def from_jlc_netlist(
         mcu=mcu,
         parts=parts,
         nets=nets,
+        pin_names=pin_names,
         source=source or {},
     )
 
