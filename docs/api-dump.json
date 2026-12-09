@@ -1,0 +1,1467 @@
+{
+  "search:netlist": {
+    "ok": true,
+    "value": {
+      "query": "netlist",
+      "total": 15,
+      "matches": [
+        {
+          "name": "ESCH_NetlistImportNetType",
+          "comment": "网表导入时的网络处理方式",
+          "visibility": "public"
+        },
+        {
+          "name": "ESCH_SimulationNetlistType",
+          "comment": "仿真网表类型",
+          "visibility": "public"
+        },
+        {
+          "name": "ESYS_NetlistType",
+          "comment": "网表类型",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistGetNetlistInRegionOptions",
+          "comment": "区域网表查询选项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistNet",
+          "comment": "网表网络",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistNetFlag",
+          "comment": "网表网络中的网络符号",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistNetPin",
+          "comment": "网表网络中的连接引脚",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistRegionResult",
+          "comment": "网表查询结果",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_ToolNetlistComparisonItem",
+          "comment": "网表对比差异项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_ToolNetlistSource",
+          "comment": "网表来源（其它工程）",
+          "visibility": "public"
+        },
+        {
+          "name": "SCH_Netlist",
+          "comment": "原理图 & 符号 / 网表类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getNetlist",
+            "setNetlist"
+          ]
+        },
+        {
+          "name": "PCB_ManufactureData",
+          "comment": "PCB & 封装 / 生产资料类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getNetlistFile"
+          ]
+        },
+        {
+          "name": "PCB_Net",
+          "comment": "PCB & 封装 / 网络类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getNetlist",
+            "setNetlist"
+          ]
+        },
+        {
+          "name": "SCH_ManufactureData",
+          "comment": "原理图 & 符号 / 生产资料类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getNetlistFile",
+            "getSimulationNetlistFile"
+          ]
+        },
+        {
+          "name": "SYS_Tool",
+          "comment": "系统 / 工具类",
+          "visibility": "public",
+          "matchedMethods": [
+            "netlistComparison"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 165
+  },
+  "search:bom": {
+    "ok": true,
+    "value": {
+      "query": "bom",
+      "total": 7,
+      "matches": [
+        {
+          "name": "IPCB_BomPropertiesTableColumns",
+          "comment": "BOM 列的属性及排序规则",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataBomFilterOption",
+          "comment": "BOM 过滤规则",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_BomFilterRule",
+          "comment": "BOM 筛选规则",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_AddIntoBom",
+            "setState_AddIntoBom"
+          ]
+        },
+        {
+          "name": "ISCH_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_AddIntoBom",
+            "setState_AddIntoBom"
+          ]
+        },
+        {
+          "name": "PCB_ManufactureData",
+          "comment": "PCB & 封装 / 生产资料类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getBomTemplates",
+            "uploadBomTemplateFile",
+            "getBomTemplateFile",
+            "deleteBomTemplate",
+            "getBomFile",
+            "getInteractiveBomFile"
+          ]
+        },
+        {
+          "name": "SCH_ManufactureData",
+          "comment": "原理图 & 符号 / 生产资料类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getBomTemplates",
+            "uploadBomTemplateFile",
+            "getBomTemplateFile",
+            "deleteBomTemplate",
+            "getBomFile"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 129
+  },
+  "search:drc": {
+    "ok": true,
+    "value": {
+      "query": "drc",
+      "total": 10,
+      "matches": [
+        {
+          "name": "IPCB_DrcCheckDetailedOptions",
+          "comment": "DRC 详细检查入参",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_DrcResult",
+          "comment": "DRC 结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_DrcViolation",
+          "comment": "DRC 违规项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_DrcError",
+          "comment": "DRC 错误条目",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_DrcErrorPrimitive",
+          "comment": "DRC 错误涉及的图元",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceDrcCheckResult",
+          "comment": "业务层 DRC 检查结果",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceDrcViolation",
+          "comment": "业务层 DRC 违规项",
+          "visibility": "public"
+        },
+        {
+          "name": "PCB_Drc",
+          "comment": "PCB & 封装 / 设计规则检查（DRC）类",
+          "visibility": "public",
+          "matchedMethods": [
+            "check",
+            "getRealTimeDrcStatus",
+            "startRealTimeDrc",
+            "stopRealTimeDrc",
+            "getDrcResult",
+            "checkDetailed"
+          ]
+        },
+        {
+          "name": "SCH_Drc",
+          "comment": "原理图 & 符号 / 设计规则检查（DRC）类",
+          "visibility": "public",
+          "matchedMethods": [
+            "check"
+          ]
+        },
+        {
+          "name": "PCB_Event",
+          "comment": "PCB & 封装 / 事件类",
+          "visibility": "public",
+          "matchedMethods": [
+            "addRealTimeDrcResultEventListener"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 130
+  },
+  "search:manufacture": {
+    "ok": true,
+    "value": {
+      "query": "manufacture",
+      "total": 17,
+      "matches": [
+        {
+          "name": "IPCB_ManufactureDataBomFilterOption",
+          "comment": "BOM 过滤规则",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataGerberDigitalFormat",
+          "comment": "Gerber 数字格式",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataGerberLayerConfig",
+          "comment": "Gerber 导出层配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataGerberOtherOptions",
+          "comment": "Gerber 导出其它选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataLayerSelection",
+          "comment": "导出层配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataObjectConfig",
+          "comment": "导出对象配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataOdbOtherData",
+          "comment": "ODB++ 导出其它选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfContentConfig",
+          "comment": "PDF 内容配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfGraphPageConfig",
+          "comment": "PDF 图页配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfWatermarkFontSize",
+          "comment": "PDF 水印字号",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfWatermarkFontStyle",
+          "comment": "PDF 水印字体样式",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfWatermarkOptions",
+          "comment": "PDF 水印配置",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_ManufactureDataPdfWatermarkStyleConfig",
+          "comment": "PDF 水印样式配置",
+          "visibility": "public"
+        },
+        {
+          "name": "PCB_ManufactureData",
+          "comment": "PCB & 封装 / 生产资料类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getManufactureData"
+          ]
+        },
+        {
+          "name": "SCH_ManufactureData",
+          "comment": "原理图 & 符号 / 生产资料类",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_Manufacturer",
+            "getState_ManufacturerId",
+            "setState_Manufacturer",
+            "setState_ManufacturerId"
+          ]
+        },
+        {
+          "name": "ISCH_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_Manufacturer",
+            "getState_ManufacturerId",
+            "setState_Manufacturer",
+            "setState_ManufacturerId"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 124
+  },
+  "search:schematic": {
+    "ok": true,
+    "value": {
+      "query": "schematic",
+      "total": 22,
+      "matches": [
+        {
+          "name": "DMT_Schematic",
+          "comment": "文档树 / 原理图管理类",
+          "visibility": "public",
+          "matchedMethods": [
+            "createSchematic",
+            "createSchematicPage",
+            "modifySchematicName",
+            "modifySchematicPageName",
+            "modifySchematicPageTitleBlock",
+            "copySchematic",
+            "copySchematicPage",
+            "getSchematicInfo",
+            "getSchematicPageInfo",
+            "getAllSchematicsInfo",
+            "getAllSchematicPagesInfo",
+            "getCurrentSchematicAllSchematicPagesInfo",
+            "getCurrentSchematicInfo",
+            "getCurrentSchematicPageInfo",
+            "reorderSchematicPages",
+            "deleteSchematic",
+            "deleteSchematicPage"
+          ]
+        },
+        {
+          "name": "ESYS_ImportProjectSchematicObjectStyle",
+          "comment": "导入工程原理图图元样式",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SchematicItem",
+          "comment": "原理图属性",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SchematicPageItem",
+          "comment": "原理图图页属性",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SchematicPageTitleBlockData",
+          "comment": "原理图图页明细表数据",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SchematicPageTitleBlockItem",
+          "comment": "原理图图页明细项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicAddPageOptions",
+          "comment": "创建原理图图页选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicAddPageResult",
+          "comment": "创建原理图图页结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicAddSchematicOptions",
+          "comment": "创建原理图选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicAddSchematicResult",
+          "comment": "创建原理图结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicGrid",
+          "comment": "图页格栅属性",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicRemovePageOptions",
+          "comment": "删除原理图图页选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicRemovePageResult",
+          "comment": "删除原理图图页结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicRemoveSchematicOptions",
+          "comment": "删除原理图选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicRemoveSchematicResult",
+          "comment": "删除原理图结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicUpdatePageOptions",
+          "comment": "图页属性修改选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceSchematicUpdatePageResult",
+          "comment": "图页属性修改结果",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_CbbSchematicPageRef",
+          "comment": "复用模块原理图图页标识",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_PrimitiveRectangle",
+          "comment": "矩形图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_BindSchematicPageUuid",
+            "setState_BindSchematicPageUuid"
+          ]
+        },
+        {
+          "name": "SCH_PrimitiveComponent",
+          "comment": "原理图 & 符号 / 器件图元类",
+          "visibility": "public",
+          "matchedMethods": [
+            "placeCbbSchematicPage"
+          ]
+        },
+        {
+          "name": "SYS_FileManager",
+          "comment": "系统 / 文件管理类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getSchematicFile"
+          ]
+        },
+        {
+          "name": "SYS_Tool",
+          "comment": "系统 / 工具类",
+          "visibility": "public",
+          "matchedMethods": [
+            "schematicComparison"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 128
+  },
+  "search:project": {
+    "ok": true,
+    "value": {
+      "query": "project",
+      "total": 28,
+      "matches": [
+        {
+          "name": "DMT_Project",
+          "comment": "文档树 / 工程管理类",
+          "visibility": "public",
+          "matchedMethods": [
+            "openProject",
+            "createProject",
+            "modifyProjectFriendlyName",
+            "modifyProjectDescription",
+            "modifyProjectCollaborationMode",
+            "moveProject",
+            "moveProjectToFolder",
+            "copyProject",
+            "getAllProjectsUuid",
+            "getProjectInfo",
+            "getCurrentProjectInfo",
+            "deleteProject"
+          ]
+        },
+        {
+          "name": "EDMT_ProjectCollaborationMode",
+          "comment": "工程协作模式",
+          "visibility": "public"
+        },
+        {
+          "name": "EDMT_ProjectFileFormat",
+          "comment": "工程文件格式",
+          "visibility": "public"
+        },
+        {
+          "name": "EDMT_ProjectReadyState",
+          "comment": "工程就绪状态",
+          "visibility": "public"
+        },
+        {
+          "name": "ESYS_ImportProjectBoardOutlineSource",
+          "comment": "导入工程板边框来源",
+          "visibility": "public"
+        },
+        {
+          "name": "ESYS_ImportProjectImportOption",
+          "comment": "导入工程导入选项",
+          "visibility": "public"
+        },
+        {
+          "name": "ESYS_ImportProjectSchematicObjectStyle",
+          "comment": "导入工程原理图图元样式",
+          "visibility": "public"
+        },
+        {
+          "name": "ESYS_ImportProjectViaSolderMaskExpansion",
+          "comment": "导入工程过孔阻焊扩展",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_BriefProjectItem",
+          "comment": "简略工程属性",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_ProjectItem",
+          "comment": "工程属性",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceProjectCloseVirtualOptions",
+          "comment": "关闭虚拟打开工程的选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceProjectCloseVirtualResult",
+          "comment": "关闭虚拟打开工程的结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceProjectVirtualOpenOptions",
+          "comment": "虚拟打开工程选项",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceProjectVirtualOpenResult",
+          "comment": "虚拟打开工程结果",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_SourceProjectVirtualOpenedItem",
+          "comment": "已虚拟打开的工程条目",
+          "visibility": "public"
+        },
+        {
+          "name": "IDMT_WorkspaceTreeProjectItem",
+          "comment": "工作区树中的工程节点属性",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_ProjectNetInfo",
+          "comment": "工程网络属性",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_FileManagerImportProjectOptions",
+          "comment": "导入工程导入参数",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_FileManagerImportProjectSaveToExistingProject",
+          "comment": "导入工程保存位置：已有工程",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_FileManagerImportProjectSaveToNewProject",
+          "comment": "导入工程保存位置：新建工程",
+          "visibility": "public"
+        },
+        {
+          "name": "ISYS_FileManagerImportProjectSaveToOfflineClient",
+          "comment": "导入工程保存位置：离线客户端本地路径",
+          "visibility": "public"
+        },
+        {
+          "name": "TDMT_SourceProjectDocumentTree",
+          "comment": "源数据工程文档树",
+          "visibility": "public"
+        },
+        {
+          "name": "TSYS_FileManagerImportProjectSaveTo",
+          "comment": "导入工程保存位置",
+          "visibility": "public"
+        },
+        {
+          "name": "LIB_Cbb",
+          "comment": "综合库 / 复用模块类",
+          "visibility": "public",
+          "matchedMethods": [
+            "openProjectInEditor"
+          ]
+        },
+        {
+          "name": "LIB_LibrariesList",
+          "comment": "综合库 / 库列表类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getProjectLibraryUuid"
+          ]
+        },
+        {
+          "name": "SYS_Environment",
+          "comment": "系统 / 运行环境类",
+          "visibility": "public",
+          "matchedMethods": [
+            "setKeepProjectHasOnlyOneBoard"
+          ]
+        },
+        {
+          "name": "SYS_FileManager",
+          "comment": "系统 / 文件管理类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getProjectFile",
+            "getProjectFileByProjectUuid",
+            "importProjectByProjectFile",
+            "extractProjectInfo",
+            "importLibraryByProjectUuid"
+          ]
+        },
+        {
+          "name": "SYS_FileSystem",
+          "comment": "系统 / 文件系统交互类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getProjectsPaths"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 131
+  },
+  "search:pin": {
+    "ok": true,
+    "value": {
+      "query": "pin",
+      "total": 25,
+      "matches": [
+        {
+          "name": "ELIB_FootprintWizardFirstPinPosition",
+          "comment": "封装向导的第一引脚位置",
+          "visibility": "public"
+        },
+        {
+          "name": "ELIB_SymbolPinSide",
+          "comment": "符号引脚所在边",
+          "visibility": "public"
+        },
+        {
+          "name": "ELIB_SymbolWizardPinNumberDirection",
+          "comment": "符号向导的引脚编号方向",
+          "visibility": "public"
+        },
+        {
+          "name": "ESCH_PrimitivePinShape",
+          "comment": "引脚形状",
+          "visibility": "public"
+        },
+        {
+          "name": "ESCH_PrimitivePinType",
+          "comment": "引脚类型",
+          "visibility": "public"
+        },
+        {
+          "name": "ESCH_SourcePinSide",
+          "comment": "引脚所在边",
+          "visibility": "public"
+        },
+        {
+          "name": "ILIB_SymbolPinGeometry",
+          "comment": "符号引脚几何",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_PrimitiveComponentPin",
+          "comment": "器件引脚图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "setState_PinName",
+            "setState_PinLength",
+            "setState_PinColor",
+            "setState_PinShape",
+            "setState_PinType"
+          ]
+        },
+        {
+          "name": "ISCH_PrimitivePin",
+          "comment": "引脚图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getState_PinNumber",
+            "getState_PinName",
+            "getState_PinLength",
+            "getState_PinColor",
+            "getState_PinShape",
+            "getState_pinType",
+            "setState_PinNumber",
+            "setState_PinName",
+            "setState_PinLength",
+            "setState_PinColor",
+            "setState_PinShape",
+            "setState_PinType"
+          ]
+        },
+        {
+          "name": "ISCH_PrimitivePinModifyOptions",
+          "comment": "引脚图元修改参数",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourceNetlistNetPin",
+          "comment": "网表网络中的连接引脚",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePinGeometryItem",
+          "comment": "引脚几何信息",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePinGetGeometryOptions",
+          "comment": "引脚几何查询选项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePinNoConnectOptions",
+          "comment": "设置引脚 No-Connect 属性选项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePinNoConnectResult",
+          "comment": "引脚 No-Connect 属性结果",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePrimitiveComponentPinItem",
+          "comment": "器件引脚属性",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePrimitiveWireRemovePinWiresOptions",
+          "comment": "引脚走线删除选项",
+          "visibility": "public"
+        },
+        {
+          "name": "ISCH_SourcePrimitiveWireRemovePinWiresResult",
+          "comment": "引脚走线删除结果",
+          "visibility": "public"
+        },
+        {
+          "name": "SCH_PrimitivePin",
+          "comment": "原理图 & 符号 / 引脚图元类",
+          "visibility": "public"
+        },
+        {
+          "name": "SCH_SourcePin",
+          "comment": "原理图 & 符号 / 源数据引脚类",
+          "visibility": "public"
+        },
+        {
+          "name": "IPCB_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getAllPins"
+          ]
+        },
+        {
+          "name": "ISCH_PrimitiveComponent",
+          "comment": "器件图元",
+          "visibility": "public",
+          "matchedMethods": [
+            "getAllPins"
+          ]
+        },
+        {
+          "name": "PCB_PrimitiveComponent",
+          "comment": "PCB & 封装 / 器件图元类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getAllPinsByPrimitiveId"
+          ]
+        },
+        {
+          "name": "SCH_PrimitiveComponent",
+          "comment": "原理图 & 符号 / 器件图元类",
+          "visibility": "public",
+          "matchedMethods": [
+            "getAllPinsByPrimitiveId"
+          ]
+        },
+        {
+          "name": "SCH_SourcePrimitiveWire",
+          "comment": "原理图 & 符号 / 源数据导线类",
+          "visibility": "public",
+          "matchedMethods": [
+            "removePinWires"
+          ]
+        }
+      ]
+    },
+    "logs": [],
+    "durationMs": 120
+  },
+  "class:SCH_ManufactureData": {
+    "ok": true,
+    "value": {
+      "title": "原理图 & 符号 / 生产资料类",
+      "remarks": "获取当前原理图图页的生产资料文件及快捷下单",
+      "visibility": "public",
+      "methods": [
+        {
+          "name": "getAssemblyVariantsConfigs",
+          "comment": "获取装配体变量配置列表",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomTemplates",
+          "comment": "获取 BOM 模板列表",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "uploadBomTemplateFile",
+          "comment": "上传 BOM 模板文件",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomTemplateFile",
+          "comment": "获取 BOM 模板文件",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "deleteBomTemplate",
+          "comment": "删除 BOM 模板",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomFile",
+          "comment": "获取 BOM 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getNetlistFile",
+          "comment": "获取网表文件（Netlist）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSimulationNetlistFile",
+          "comment": "获取仿真网表文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getExportDocumentFile",
+          "comment": "获取导出文档文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "placeComponentsOrder",
+          "comment": "元件下单",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "placeSmtComponentsOrder",
+          "comment": "SMT 元件下单",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getPngFile",
+          "comment": "获取 PNG 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSvgFile",
+          "comment": "获取 SVG 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAltiumDesignerFile",
+          "comment": "获取 Altium Designer 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getDisaSymbolFile",
+          "comment": "获取 DISA 符号文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getComponentsOrderUrl",
+          "comment": "获取元件下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSmtComponentsOrderUrl",
+          "comment": "获取 SMT 元件下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        }
+      ],
+      "callPath": "sch_ManufactureData"
+    },
+    "logs": [],
+    "durationMs": 105
+  },
+  "class:SCH_Drc": {
+    "ok": true,
+    "value": {
+      "title": "原理图 & 符号 / 设计规则检查（DRC）类",
+      "remarks": "检查、设定 DRC 规则",
+      "visibility": "public",
+      "methods": [
+        {
+          "name": "check",
+          "comment": "检查 DRC",
+          "visibility": "beta",
+          "hasRemarks": true
+        }
+      ],
+      "callPath": "sch_Drc"
+    },
+    "logs": [],
+    "durationMs": 99
+  },
+  "class:DMT_Schematic": {
+    "ok": true,
+    "value": {
+      "title": "文档树 / 原理图管理类",
+      "remarks": "在当前打开的工程内进行原理图管理的相关操作",
+      "visibility": "public",
+      "methods": [
+        {
+          "name": "createSchematic",
+          "comment": "创建原理图",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "createSchematicPage",
+          "comment": "创建原理图图页",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "modifySchematicName",
+          "comment": "修改原理图名称",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "modifySchematicPageName",
+          "comment": "修改原理图图页名称",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "modifySchematicPageTitleBlock",
+          "comment": "修改原理图图页明细表",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "copySchematic",
+          "comment": "复制原理图",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "copySchematicPage",
+          "comment": "复制原理图图页",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSchematicInfo",
+          "comment": "获取原理图的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSchematicPageInfo",
+          "comment": "获取原理图图页的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAllSchematicsInfo",
+          "comment": "获取工程内所有原理图的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAllSchematicPagesInfo",
+          "comment": "获取工程内所有原理图图页的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getCurrentSchematicAllSchematicPagesInfo",
+          "comment": "获取当前原理图内所有原理图图页的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getCurrentSchematicInfo",
+          "comment": "获取当前原理图的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getCurrentSchematicPageInfo",
+          "comment": "获取当前原理图图页的详细属性",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "reorderSchematicPages",
+          "comment": "重新排序原理图图页",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "deleteSchematic",
+          "comment": "删除原理图",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "deleteSchematicPage",
+          "comment": "删除原理图图页",
+          "visibility": "beta",
+          "hasRemarks": true
+        }
+      ],
+      "callPath": "dmt_Schematic"
+    },
+    "logs": [],
+    "durationMs": 105
+  },
+  "class:DMT_Project": {
+    "ok": true,
+    "value": {
+      "title": "文档树 / 工程管理类",
+      "visibility": "public",
+      "methods": [
+        {
+          "name": "openProject",
+          "comment": "打开工程",
+          "visibility": "public",
+          "hasRemarks": true
+        },
+        {
+          "name": "createProject",
+          "comment": "创建工程",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "modifyProjectFriendlyName",
+          "comment": "修改工程友好名称",
+          "hasRemarks": false
+        },
+        {
+          "name": "modifyProjectDescription",
+          "comment": "修改工程描述",
+          "hasRemarks": false
+        },
+        {
+          "name": "modifyProjectCollaborationMode",
+          "comment": "修改工程协作模式",
+          "hasRemarks": true
+        },
+        {
+          "name": "moveProject",
+          "comment": "移动工程",
+          "hasRemarks": false
+        },
+        {
+          "name": "moveProjectToFolder",
+          "comment": "移动工程到文件夹",
+          "visibility": "public",
+          "hasRemarks": true
+        },
+        {
+          "name": "copyProject",
+          "comment": "复制工程",
+          "hasRemarks": false
+        },
+        {
+          "name": "getAllProjectsUuid",
+          "comment": "获取所有工程的 UUID",
+          "visibility": "public",
+          "hasRemarks": true
+        },
+        {
+          "name": "getProjectInfo",
+          "comment": "获取工程属性",
+          "visibility": "public",
+          "hasRemarks": true
+        },
+        {
+          "name": "getCurrentProjectInfo",
+          "comment": "获取当前工程的详细属性",
+          "visibility": "public",
+          "hasRemarks": true
+        },
+        {
+          "name": "deleteProject",
+          "comment": "删除工程",
+          "hasRemarks": false
+        },
+        {
+          "name": "waitForReady",
+          "comment": "等待工程就绪",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getReadyState",
+          "comment": "获取工程的就绪状态",
+          "visibility": "beta",
+          "hasRemarks": true
+        }
+      ],
+      "callPath": "dmt_Project"
+    },
+    "logs": [],
+    "durationMs": 111
+  },
+  "class:PCB_ManufactureData": {
+    "ok": true,
+    "value": {
+      "title": "PCB & 封装 / 生产资料类",
+      "remarks": "获取当前 PCB 的生产资料文件及快捷下单",
+      "visibility": "public",
+      "methods": [
+        {
+          "name": "getGerberFile",
+          "comment": "获取 PCB 制版文件（Gerber）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "get3DFile",
+          "comment": "获取 3D 模型文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "get3DShellFile",
+          "comment": "获取 3D 外壳文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPickAndPlaceFile",
+          "comment": "获取坐标文件（PickAndPlace）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getFlyingProbeTestFile",
+          "comment": "获取飞针测试文件",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomTemplates",
+          "comment": "获取 BOM 模板列表",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "uploadBomTemplateFile",
+          "comment": "上传 BOM 模板文件",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomTemplateFile",
+          "comment": "获取 BOM 模板文件",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "deleteBomTemplate",
+          "comment": "删除 BOM 模板",
+          "visibility": "beta",
+          "hasRemarks": false
+        },
+        {
+          "name": "getBomFile",
+          "comment": "获取 BOM 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getTestPointFile",
+          "comment": "获取测试点报告文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getNetlistFile",
+          "comment": "获取网表文件（Netlist）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getDxfFile",
+          "comment": "获取 DXF 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getDxfConfigFile",
+          "comment": "获取当前 DXF 导出配置文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "importDxfConfigFile",
+          "comment": "使用 DXF 导出配置文件生成 DXF 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPdfFile",
+          "comment": "获取 PDF 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPdfConfigFile",
+          "comment": "导出当前 PDF 配置文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "importPdfConfigFile",
+          "comment": "导入 PDF 配置文件，直接生成并返回 PDF 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getIpcD356AFile",
+          "comment": "获取 IPC-D-356A 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getIpc2581CFile",
+          "comment": "获取 IPC-2581C 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getOpenDatabaseDoublePlusFile",
+          "comment": "获取 ODB++ 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getInteractiveBomFile",
+          "comment": "获取交互式 BOM 文件",
+          "hasRemarks": true
+        },
+        {
+          "name": "getDsnFile",
+          "comment": "获取自动布线文件（DSN）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAutoRouteJsonFile",
+          "comment": "获取自动布线文件（JSON）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAutoRouteJsonFileForJRouter",
+          "comment": "获取 JRouter 专用自动布线文件（JSON）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAutoLayoutJsonFile",
+          "comment": "获取自动布局文件（JSON）",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getAltiumDesignerFile",
+          "comment": "获取 Altium Designer 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPadsFile",
+          "comment": "获取 PADS 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPcbInfoFile",
+          "comment": "获取 PCB 信息文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getIdxFile",
+          "comment": "获取 IDX 文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getDisaFootprintFile",
+          "comment": "获取 DISA 封装文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "placeComponentsOrder",
+          "comment": "元件下单",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "placeSmtComponentsOrder",
+          "comment": "SMT 元件下单",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "placePcbOrder",
+          "comment": "PCB 下单",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "place3DShellOrder",
+          "comment": "3D 外壳下单",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getComponentsOrderUrl",
+          "comment": "获取元件下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getSmtComponentsOrderUrl",
+          "comment": "获取 SMT 元件下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getPcbOrderUrl",
+          "comment": "获取 PCB 下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getLayoutOrderUrl",
+          "comment": "获取 Layout 下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "get3DShellOrderUrl",
+          "comment": "获取 3D 外壳下单页 URL",
+          "visibility": "beta",
+          "hasRemarks": true
+        },
+        {
+          "name": "getManufactureData",
+          "comment": "导出制造文件",
+          "visibility": "beta",
+          "hasRemarks": true
+        }
+      ],
+      "callPath": "pcb_ManufactureData"
+    },
+    "logs": [],
+    "durationMs": 113
+  }
+}

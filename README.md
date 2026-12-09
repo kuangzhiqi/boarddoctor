@@ -25,14 +25,14 @@ boarddoctor 就是干这个的：先把 `.eprj3` 变成"器件—网络—引脚
 
 ## 当前状态
 
-**v0.1.0 · 骨架阶段。** 规则引擎尚未实现，请勿当成可用工具。
+**v0.2.0 · 已打通「.eprj3 → 网表 → 电气模型」。** 规则引擎尚未实现，请勿当成可用工具。
 
 | 能力 | 状态 |
 |---|---|
 | `boarddoctor doctor` 环境自检 | ✅ 可用 |
 | `boarddoctor model validate X.json` 校验电气模型 | ✅ 可用 |
-| 模型数据结构与 JSON 契约 | ✅ 已定稿 |
-| `.eprj3` → `board.json` | ⬜ W3 |
+| `.eprj3` → 网表（经 lceda-pro CLI） | ✅ 可用 |
+| 网表 → `board.json` 电气模型 | ✅ 可用 |
 | 六条规则检查 | ⬜ W5–W6 |
 | `.ioc` 补丁生成 | ⬜ W7 |
 | MCP 服务 | ⬜ W7 |

@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import SCHEMA, __version__, eda
+from . import SCHEMA, __version__, eda, netlist
 from .model import Board, validate
 
 EXIT_OK = 0
@@ -94,6 +94,34 @@ def _cmd_model_validate(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_model_build(args: argparse.Namespace) -> int:
+    data = netlist.load_netlist_json(args.file)
+    name = args.name or Path(args.file).stem
+    board = netlist.from_jlc_netlist(
+        data,
+        name=name,
+        source={"from": str(args.file)},
+    )
+
+    problems = validate(board.to_dict())
+    if problems:
+        print(f"生成的模型有 {len(problems)} 个问题：")
+        for item in problems[:20]:
+            print(f"  - {item}")
+        return EXIT_FINDINGS
+
+    board.save(args.output)
+    info = netlist.stats(board)
+    print(f"已生成 {args.output}")
+    print(f"  板子   : {board.name}")
+    print(f"  器件   : {info['parts']}")
+    print(f"  网络   : {info['nets']}")
+    print(f"  引脚   : {info['pins']}")
+    print(f"  MCU    : {info['mcu']} {info['mcu_device']}".rstrip())
+    print(f"  电源网 : {info['power_nets']}")
+    return EXIT_OK
+
+
 def _not_implemented(command: str, milestone: str) -> int:
     print(f"'{command}' 还没实现（计划 {milestone}）。")
     print("当前可用命令：doctor / model validate")
@@ -119,9 +147,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_validate.add_argument("file")
     p_validate.set_defaults(func=_cmd_model_validate)
 
-    p_build = model_sub.add_parser("build", help="（W3）从 .eprj3 生成 board.json")
-    p_build.add_argument("project")
-    p_build.set_defaults(func=lambda _a: _not_implemented("model build", "W3"))
+    p_build = model_sub.add_parser("build", help="从 JLCEDA 网表生成 board.json")
+    p_build.add_argument("file", help="probe_cli 导出文件或 JLCEDA 网表 JSON")
+    p_build.add_argument("-o", "--output", default="board.json")
+    p_build.add_argument("--name", default="")
+    p_build.set_defaults(func=_cmd_model_build)
 
     p_check = sub.add_parser("check", help="（W5–W6）跑规则检查")
     p_check.add_argument("project")

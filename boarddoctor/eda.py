@@ -91,7 +91,7 @@ def doctor() -> dict[str, Any]:
 def open_project(path: str) -> str:
     """打开一个 .eprj3 工程，返回 sessionId。"""
 
-    envelope = _run(["open", "--path", path.replace("\\", "/")])
+    envelope = _run(["open", "--path", path.replace("\\", "/")], timeout=300)
     if not envelope.get("ok"):
         raise EdaError(f"打开工程失败：{envelope.get('error')}")
     return envelope["value"]["sessionId"]
@@ -103,7 +103,7 @@ def invoke(session: str, code_file: str, args: dict[str, Any] | None = None) -> 
     cmd = ["invoke", "--session", session, "--code-file", code_file.replace("\\", "/")]
     if args is not None:
         cmd += ["--args", json.dumps(args, ensure_ascii=False)]
-    envelope = _run(cmd, timeout=300)
+    envelope = _run(cmd, timeout=600)
     if not envelope.get("ok"):
         raise EdaError(f"invoke 失败：{envelope.get('error')}")
     return envelope.get("value")

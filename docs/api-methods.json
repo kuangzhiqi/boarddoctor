@@ -1,0 +1,337 @@
+{
+  "SCH_ManufactureData.getNetlistFile": {
+    "ok": true,
+    "value": {
+      "title": "获取网表文件（Netlist）",
+      "remarks": "可以使用 {@link SYS_FileSystem.saveFile} 接口将文件导出到本地文件系统\n\n**依赖画布计算**：本接口取的是画布重建后的结果。紧随 Source API 写入之后调用，需先用 {@link SCH_Document.waitForAllDocsConsistent | waitForAllDocsConsistent} 等画布落稳，否则可能导出旧网表",
+      "visibility": "beta",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "读画布算出的网表；刚写完 Source API 时先调用 {@link SCH_Document.waitForAllDocsConsistent | waitForAllDocsConsistent}，否则可能导到尚未重建的旧网表"
+        }
+      ],
+      "params": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "description": "文件名",
+          "required": false
+        },
+        {
+          "name": "netlistType",
+          "type": "ESYS_NetlistType",
+          "description": "网表类型",
+          "required": false,
+          "enumValues": {
+            "ALLEGRO": "Allegro",
+            "PADS": "PADS",
+            "PROTEL2": "Protel2",
+            "JLCEDA_PRO": "JLCEDA",
+            "EASYEDA_PRO": "EasyEDA",
+            "DISA": "DISA",
+            "DISA_SIMULATION": "DSNET"
+          },
+          "writeAs": "ESYS_NetlistType.ALLEGRO"
+        }
+      ],
+      "returns": {
+        "type": "File | undefined",
+        "description": "网表文件数据"
+      },
+      "example": "```javascript\n// 1. 导出 Altium Designer 格式的网表（'Protel2' 对应 ESYS_NetlistType.ALTIUM_DESIGNER）\ntry {\n    const netlistFile = await eda.sch_ManufactureData.getNetlistFile('嘉立创示例_网表', 'Protel2');\n    console.log('导出文件名：', netlistFile?.name);\n    console.log('文件大小：', netlistFile?.size);\n} catch (e) {\n    // 原理图数据不满足网表校验（如引脚编号重复）时会抛错\n    console.log('当前原理图数据不满足网表导出要求，导出未完成');\n}\n```",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 107
+  },
+  "SCH_ManufactureData.getBomFile": {
+    "ok": true,
+    "value": {
+      "title": "获取 BOM 文件",
+      "remarks": "可以使用 {@link SYS_FileSystem.saveFile} 接口将文件导出到本地文件系统",
+      "visibility": "beta",
+      "params": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "description": "文件名",
+          "required": false
+        },
+        {
+          "name": "fileType",
+          "type": "\"xlsx\" | \"csv\"",
+          "description": "文件类型",
+          "required": false
+        },
+        {
+          "name": "template",
+          "type": "string",
+          "description": "模板名称",
+          "required": false
+        },
+        {
+          "name": "filterOptions",
+          "type": "Array<ISCH_BomFilterRule>",
+          "description": "过滤规则（`Array<ISCH_BomFilterRule>`），仅应包含需要启用的规则，`property` 为规则名称，`includeValue` 为匹配的值",
+          "required": false
+        },
+        {
+          "name": "statistics",
+          "type": "Array<string>",
+          "description": "统计，包含所有需要启用的统计项的名称",
+          "required": false
+        },
+        {
+          "name": "property",
+          "type": "Array<string>",
+          "description": "属性，包含所有需要启用的属性的名称",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "Array<IPCB_BomPropertiesTableColumns>",
+          "description": "列的属性及排序，`title`、`sort`、`group`、`orderWeight` 不传入则取默认值，`null` 代表 **无** 或 **空**",
+          "required": false
+        },
+        {
+          "name": "assemblyVariantsConfig",
+          "type": "ISCH_AssemblyVariantsConfig",
+          "required": false,
+          "inlineType": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "显示文本"
+              },
+              "value": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "配置值"
+              }
+            },
+            "required": [
+              "text",
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-visibility": "public",
+            "$comment": "装配体变量配置"
+          }
+        }
+      ],
+      "returns": {
+        "type": "File | undefined",
+        "description": "BOM 文件数据"
+      },
+      "example": "```javascript\n// 1. 导出 xlsx 格式 BOM，只包含标记了加入 BOM 的元件\nconst bomFile = await eda.sch_ManufactureData.getBomFile(\n    '嘉立创示例_BOM',\n    'xlsx',\n    undefined,\n    [{ property: 'Add into BOM', includeValue: 'yes' }]\n);\n\n// 2. 查看导出结果\nconsole.log('导出文件名：', bomFile?.name);\nconsole.log('文件大小：', bomFile?.size);\n```",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 110
+  },
+  "SCH_Netlist.getNetlist": {
+    "ok": true,
+    "value": {
+      "title": "获取网表",
+      "remarks": "与 {@link SCH_ManufactureData.getNetlistFile} 共用同一条消息总线接口取数，两者仅返回类型不同：本接口返回网表文本，后者返回网表文件\n\n默认格式（`JLCEDA`）返回 JSON，连接关系在 `components[].pins` 里，没有顶层 `nets` 字段；需要按网络分组的文本网表请显式传 `Protel2`，两者字段集合不同，不能互相当作同一份数据解析\n\n`type` 必须是 {@link ESYS_NetlistType} 的**枚举值**（`'Allegro'` / `'PADS'` / `'Protel2'` / `'JLCEDA'` / `'EasyEDA'` / `'DISA'` / `'DSNET'`），\n传枚举成员名（如 `'JLCEDA_PRO'`）或不存在的格式会抛出 `SYS_ApiError`（`code === ESYS_ApiErrorCode.INVALID_PARAM`），不会静默返回空字符串",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "type",
+          "type": "ESYS_NetlistType",
+          "required": false,
+          "enumValues": {
+            "ALLEGRO": "Allegro",
+            "PADS": "PADS",
+            "PROTEL2": "Protel2",
+            "JLCEDA_PRO": "JLCEDA",
+            "EASYEDA_PRO": "EasyEDA",
+            "DISA": "DISA",
+            "DISA_SIMULATION": "DSNET"
+          },
+          "writeAs": "ESYS_NetlistType.ALLEGRO"
+        }
+      ],
+      "returns": {
+        "type": "string",
+        "description": "网表数据；`type` 合法但工程内取不到网表时返回空字符串，`type` 非法则抛 `SYS_ApiError`"
+      },
+      "deprecated": "请使用 {@link SCH_ManufactureData.getNetlistFile} 替代",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 105
+  },
+  "SCH_Drc.check": {
+    "ok": true,
+    "value": {
+      "title": "检查 DRC",
+      "remarks": "**依赖画布计算**：本接口取的是画布重建后的结果。紧随 Source API 写入之后调用，需先用 {@link SCH_Document.waitForAllDocsConsistent | waitForAllDocsConsistent} 等画布落稳\n\n`includeVerboseError=true` 时返回 DRC 错误条目 **数组**；\n`includeVerboseError=false` 直接返回门禁布尔值（非交互执行方式：`check(strict, false, false)`）。\n\n**布尔模式下 warning 也计为不通过**：`strict=true` 时，`warning` 级别的违规项与 `error` 一样会使返回值为 `false`。\n因此「只有 warning 却返回 `false`」是符合预期的行为，不是缺陷。需要区分 error / warning 时可改用\n`includeVerboseError=true` 拿到 {@link ISCH_DrcError} 列表，自行按 {@link ISCH_DrcError.type | type}\n过滤（`'fatalError'` / `'error'` / `'warn'`）。\n\n典型场景：原理图中存在刻意保留的未连接引脚（`CHECKFLOATPIN`）时，即便零 error，布尔门禁仍为 `false`。\n这类工程若只关心 error，应以详细模式的过滤结果为准，不要直接依赖布尔返回值。",
+      "visibility": "beta",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "读画布算出的 DRC 结果；刚写完 Source API 时先调用 {@link SCH_Document.waitForAllDocsConsistent | waitForAllDocsConsistent}"
+        }
+      ],
+      "params": [
+        {
+          "name": "strict",
+          "type": "boolean",
+          "description": "是否严格检查，当前原理图统一为严格检查模式；`true` 时 warning 同样计入不通过",
+          "required": true
+        },
+        {
+          "name": "userInterface",
+          "type": "boolean",
+          "description": "是否显示 UI（呼出底部 DRC 窗口）",
+          "required": true
+        },
+        {
+          "name": "includeVerboseError",
+          "type": "false",
+          "description": "是否在返回值中包含详细错误信息，如若为 `true`，则返回值将始终为数组",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "boolean",
+        "description": "DRC 检查是否通过（`strict=true` 时含 warning 判定）"
+      },
+      "example": "```javascript\n// 1. 创建测试原理图并打开（DRC 作用于当前激活的原理图）\nconst schematicUuid = await eda.dmt_Schematic.createSchematic();\nif (!(await eda.dmt_Project.waitForReady())) throw new Error('工程树未就绪');\nconst schInfo = await eda.dmt_Schematic.getSchematicInfo(schematicUuid);\nconst tabId = await eda.dmt_EditorControl.openDocument(schInfo.page[0].uuid);\nif (!tabId || !(await eda.dmt_EditorControl.waitForDocumentReady(tabId))) throw new Error('文档未就绪');\n\n// 2. 详细模式：返回全部违规项，无违规则为空数组\nconst violations = await eda.sch_Drc.check(true, false, true);\nconsole.log('violationCount:', violations.length);\nviolations.forEach((v, i) => {\n  console.log('[' + i + ']', typeof v === 'string' ? v : JSON.stringify(v));\n});\n\n// 3. 布尔模式：只返回是否全部通过\nconst passed = await eda.sch_Drc.check(true, false, false);\nconsole.log('allPassed:', passed);\n\n// 4. 清理测试原理图\n// 工程树未就绪时也尝试删除，以删除接口的结果为准。\nawait eda.dmt_Project.waitForReady().catch(() => false);\nawait eda.dmt_Schematic.deleteSchematic(schematicUuid);\n```",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 107
+  },
+  "DMT_Schematic.getAllSchematicsInfo": {
+    "ok": true,
+    "value": {
+      "title": "获取工程内所有原理图的详细属性",
+      "remarks": "**工程树异步更新**：返回的是当前工程树快照；创建 / 改名 / 删除后立即调用可能拿到旧列表，\n如仍读到旧值，请调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试",
+      "visibility": "beta",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "获取 schematicName/pageName 的入口"
+        }
+      ],
+      "params": [],
+      "returns": {
+        "type": "Array<IDMT_SchematicItem>",
+        "description": "所有原理图的详细属性的数组"
+      },
+      "example": "```javascript\n// 1. 创建一个测试原理图并等待工程树刷新，保证列表里有新近创建的对象\nconst schematicUuid = await eda.dmt_Schematic.createSchematic();\nif (!(await eda.dmt_Project.waitForReady())) throw new Error('工程树未就绪');\n\n// 2. 获取所有原理图的详细属性\nconst schematics = await eda.dmt_Schematic.getAllSchematicsInfo();\n\n// 3. 输出每个原理图的名称、UUID 与图页数，确认测试原理图在列\nschematics.slice(0, 10).forEach((s, i) => {\n  console.log(`schematic[${i}]:`, s.name, s.uuid, 'pages:', (s.page || []).length, 'board:', s.parentBoardName ?? '游离');\n});\nconsole.log('total:', schematics.length);\nconsole.log('testSchematicIncluded:', schematics.some(s => s.uuid === schematicUuid));\n\n// 4. 清理测试原理图\n// 工程树未就绪时也尝试删除，以删除接口的结果为准。\nawait eda.dmt_Project.waitForReady().catch(() => false);\nconst deleted = await eda.dmt_Schematic.deleteSchematic(schematicUuid);\nconsole.log('deleted:', deleted);\n```",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 149
+  },
+  "DMT_Project.getCurrentProjectInfo": {
+    "ok": true,
+    "value": {
+      "title": "获取当前工程的详细属性",
+      "remarks": "将会获取当前打开且拥有最后输入焦点的原理图、PCB、面板所关联的工程的详细属性\n\n**工程树异步更新**：创建、修改、删除、复制或移动文档后读取得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试",
+      "visibility": "public",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "获取 projectId 的入口"
+        }
+      ],
+      "params": [],
+      "returns": {
+        "type": "IDMT_ProjectItem",
+        "description": "工程属性，如若为 `undefined` 则获取失败"
+      },
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 99
+  },
+  "DMT_Project.waitForReady": {
+    "ok": true,
+    "value": {
+      "title": "等待工程就绪",
+      "remarks": "阻塞等待目标工程数据加载完成，且工程树（左侧树）数据构建完成（不含界面渲染），避免误判「工程为空」；\n\n工程树刷新为异步过程；创建、修改、删除、复制或移动文档后读取得到旧数据时，应调用本接口等待工程树就绪后重试\n\n接口不可用时按工程数据就绪返回；超过 `timeoutMs` 仍未就绪，或显式指定的工程不再是当前工程时返回 `false`\n\n未指定 `projectUuid` 时以当前工程为准，工程切换过程中应显式传入目标工程 UUID",
+      "visibility": "beta",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "工程树相关读写得到旧数据时，先等待本接口再重试\n\nADD since EDA v4.1.79"
+        }
+      ],
+      "params": [
+        {
+          "name": "projectUuid",
+          "type": "string",
+          "description": "工程 UUID 或客户端工程文件路径，如若不指定，则默认为当前工程",
+          "required": false
+        },
+        {
+          "name": "timeoutMs",
+          "type": "number",
+          "description": "最长等待时间（毫秒），缺省为 60000",
+          "required": false
+        }
+      ],
+      "returns": {
+        "type": "boolean",
+        "description": "工程是否已在超时前就绪"
+      },
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 105
+  },
+  "SCH_Document.waitForAllDocsConsistent": {
+    "ok": true,
+    "value": {
+      "title": "等待原理图全部文档的一致性任务完成",
+      "remarks": "本接口为文档一致性屏障，调用后持续等待以下任务全部落定才返回。\n\n- 全部文档创建（图页打开与符号打开，含一次性文档）落定\n- 文档初始化完成\n- 实时同步批次（远端增量应用）执行完毕\n- 源码应用完成\n- 等待期间动态新增的上述任务同样纳入等待\n- 最后对所有已跟踪文档执行一轮拉取校验，把推送延迟转为拉取式收敛\n\n默认只跟踪原理图图页文档，符号文档的增量不在等待范围内。\n\n写源数据后必须先 await 写入接口返回成功，再调用本接口。屏障的拉取校验只能闭环「已提交到工程库的变更的推送延迟」，闭环不了「请求仍在传输途中」；未 await 写入即调用，可能在写入生效前就返回 `ok: true`。\n\n每次等待的收尾都包含一轮对全部已打开图页的拉取校验。高频小写入配合逐次等待会放大后端压力，建议合并写入后单次等待。\n\n仅在原理图编辑器激活时可用。原理图编辑器未加载（如当前激活的是 PCB 或面板编辑器）时该主题无响应方，本接口返回 `ok` 与 `timeout` 均为 `false`、耗时字段为 `0` 的结果；该组合表示接口不可用或调用失败，与「等待超时」区分。\n\n超过 `timeoutMs` 仍未收敛时返回 `ok` 为 `false`、`timeout` 为 `true` 并携带 `details`，不抛错。`details` 中各字段含义：\n\n- `state` 非 `initialized` 表示该文档初始化未完成\n- `pendingTasks` 大于 `0` 表示任务堆积\n- `lastStatus` 为 `failure` 表示同步批次失败\n\n需要的是磁盘文件最新而非画布重建时，请改用 {@link SCH_SourceDocument.waitForPersistReady | waitForPersistReady}\n\nADD since EDA v4.1.118",
+      "visibility": "beta",
+      "recommendedFor": [
+        {
+          "role": "cli",
+          "note": "写完 Source API 后要读网表 / DRC / 区域查询 / 飞线等依赖画布计算的接口时，必须先调用本接口等画布重建完成，否则会读到尚未重建的旧数据"
+        }
+      ],
+      "params": [
+        {
+          "name": "params",
+          "type": "ISCH_DocumentWaitForAllDocsConsistentParams",
+          "description": "等待参数",
+          "required": false,
+          "inlineType": {
+            "type": "object",
+            "properties": {
+              "timeoutMs": {
+                "type": "number",
+                "x-tsType": "number",
+                "x-itemType": "property",
+                "$comment": "总超时（毫秒），默认 `60000`"
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "x-visibility": "public",
+            "$comment": "文档一致性等待参数"
+          }
+        }
+      ],
+      "returns": {
+        "type": "ISCH_DocumentWaitForAllDocsConsistentResult",
+        "description": "等待结果，`ok` 为 `true` 时可安全读取画布与源数据"
+      },
+      "example": "```javascript\n// 1. 写源数据并 await 成功，屏障无法闭环未提交的写入\nawait eda.sch_PrimitiveComponent.createComponent(...);\n\n// 2. 等待全部图页落稳\nconst result = await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 });\n\n// 3. 落稳后读取画布校验\nif (!result.ok) {\n  console.log('耗时（毫秒）：', result.endTime - result.startTime);\n  console.log('是否超时：', result.timeout);\n  console.log('未稳定的文档：', result.details);\n}\n```",
+      "isAsync": true
+    },
+    "logs": [],
+    "durationMs": 105
+  }
+}

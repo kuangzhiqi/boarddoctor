@@ -1,0 +1,179 @@
+{
+  "docs": {
+    "DMT_Project.openProject": {
+      "ok": true,
+      "value": {
+        "title": "打开工程",
+        "remarks": "本操作将会在 EDA 前端打开指定工程，如若原先已打开其它工程且有未保存的变更，执行本操作将直接丢失所有未保存的数据\n\n**画布 API 前置条件**：仅打开工程不会激活任何文档\n\n调用 {@link SCH_Netlist.getNetlist}、{@link SCH_PrimitiveComponent.getAllPrimitiveId}、{@link SCH_Drc.check}、{@link PCB_Drc}、{@link PCB_Document} 等画布 API 前，必须先通过 {@link DMT_EditorControl.openDocument | openDocument} 打开目标文档，并等待 {@link DMT_EditorControl.waitForDocumentReady | waitForDocumentReady} 完成\n\nSource 系列接口不要求打开文档，但仍需遵守其异步落盘时序\n\n**工程树异步更新**：{@link DMT_Project.openProject | openProject} 返回后工程树可能仍在刷新；读取列表或按名称访问得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "projectUuid",
+            "type": "string",
+            "description": "工程 UUID",
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "boolean",
+          "description": "是否成功打开工程"
+        },
+        "example": "```javascript\n// 1. 取当前工程 UUID（打开自身，避免切换到其它工程）\nconst info = await eda.dmt_Project.getCurrentProjectInfo();\nconst projectUuid = info.uuid;\n\n// 2. 打开该工程\nconst opened = await eda.dmt_Project.openProject(projectUuid);\n\nconsole.log('opened:', opened);\n```",
+        "isAsync": true
+      },
+      "logs": [],
+      "durationMs": 102
+    },
+    "DMT_Project.getAllProjectsUuid": {
+      "ok": true,
+      "value": {
+        "title": "获取所有工程的 UUID",
+        "remarks": "如若指定 `teamUuid`，则获取指定团队下的所有工程；\n\n如若指定 `folderUuid`，则获取指定文件夹下的所有工程；\n\n`teamUuid`、`folderUuid` 需要且仅允许指定其一，如若都指定则只取 `folderUuid`；\n\n如若指定 `workspaceUuid`，则在指定 Workspace 下获取指定团队/文件夹下的所有工程\n\n**工程树异步更新**：创建、修改、删除、复制或移动文档后读取得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试\n\n**已知限制**：`folderUuid` 无效（不存在 / 不属于该团队）时，内核会回落成按 `teamUuid`\n查整团队，返回的是**超集**且不报错。需要严格限定目录时，调用方应先用\n{@link DMT_Folder.getFolderInfo | getFolderInfo} 校验 `folderUuid` 是否存在，再按\n`parentProjectUuid` / 目录结构二次过滤",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "teamUuid",
+            "type": "string",
+            "description": "团队 UUID",
+            "required": false
+          },
+          {
+            "name": "folderUuid",
+            "type": "string",
+            "description": "文件夹 UUID，如若不指定，则默认为团队的根文件夹",
+            "required": false
+          },
+          {
+            "name": "workspaceUuid",
+            "type": "string",
+            "description": "工作区 UUID",
+            "required": false
+          }
+        ],
+        "returns": {
+          "type": "Array<string>",
+          "description": "工程 UUID 数组；无匹配工程时为空数组"
+        },
+        "example": "```javascript\n// 1. 取团队列表：`getAllTeamsInfo` 返回的 `uuid` 是团队路径，不是 `getCurrentProjectInfo().teamUuid` 那个哈希\nconst teams = await eda.dmt_Team.getAllTeamsInfo();\n\n// 2. 按团队路径获取其下所有工程的 UUID\nconst projectUuids = await eda.dmt_Project.getAllProjectsUuid(teams[0].uuid);\n\nconsole.log('projectCount:', projectUuids.length);\nconsole.log('projectUuids:', projectUuids.join(', '));\n```",
+        "isAsync": true
+      },
+      "logs": [],
+      "durationMs": 105
+    },
+    "DMT_Project.getProjectInfo": {
+      "ok": true,
+      "value": {
+        "title": "获取工程属性",
+        "remarks": "本接口只能读取简略的工程属性，如需详细的工程树，请使用 {@link DMT_Project.getCurrentProjectInfo | getCurrentProjectInfo} 接口\n\n**工程树异步更新**：创建、修改、删除、复制或移动文档后读取得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "projectUuid",
+            "type": "string",
+            "description": "工程 UUID",
+            "required": true
+          }
+        ],
+        "returns": {
+          "type": "IDMT_BriefProjectItem",
+          "description": "简略的工程属性，如若为 `undefined` 则获取失败",
+          "inlineType": {
+            "type": "object",
+            "properties": {
+              "itemType": {
+                "enum": [
+                  "Project",
+                  "CBB Project"
+                ],
+                "x-tsType": "EDMT_ItemType.PROJECT | EDMT_ItemType.CBB_PROJECT",
+                "x-itemType": "property",
+                "$comment": "项目类型"
+              },
+              "uuid": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "工程 UUID"
+              },
+              "friendlyName": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "工程友好名称"
+              },
+              "teamUuid": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "所属团队 UUID"
+              },
+              "folderUuid": {
+                "type": "string",
+                "x-tsType": "string",
+                "x-itemType": "property",
+                "$comment": "所属文件夹 UUID"
+              }
+            },
+            "required": [
+              "itemType",
+              "uuid",
+              "friendlyName",
+              "teamUuid"
+            ],
+            "additionalProperties": false,
+            "x-visibility": "public",
+            "$comment": "简略工程属性"
+          }
+        },
+        "isAsync": true
+      },
+      "logs": [],
+      "durationMs": 108
+    }
+  },
+  "run": {
+    "steps": [
+      {
+        "name": "getAllProjectsUuid",
+        "ok": true,
+        "value": []
+      },
+      {
+        "name": "getCurrentProjectInfo",
+        "ok": true
+      },
+      {
+        "name": "getReadyState",
+        "ok": true,
+        "value": "notLoaded"
+      },
+      {
+        "name": "waitForReady(20s)",
+        "ok": true,
+        "value": false
+      },
+      {
+        "name": "openProject(path)",
+        "ok": true,
+        "value": false
+      },
+      {
+        "name": "waitForReady after openProject",
+        "ok": true,
+        "value": false
+      },
+      {
+        "name": "getAllSchematicsInfo",
+        "ok": true
+      },
+      {
+        "name": "getAllSchematicPagesInfo",
+        "ok": true
+      },
+      {
+        "name": "getCurrentSchematicInfo",
+        "ok": true
+      }
+    ]
+  }
+}
