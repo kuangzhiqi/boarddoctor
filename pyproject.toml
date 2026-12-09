@@ -1,0 +1,16 @@
+[project]
+name = "boarddoctor"
+version = "0.1.0"
+description = "把嘉立创EDA .eprj3 工程重建为可推理的电气模型，并与 STM32 固件交叉核验"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+boarddoctor = "boarddoctor.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["boarddoctor*"]

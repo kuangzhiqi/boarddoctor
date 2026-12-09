@@ -1,0 +1,44 @@
+{
+  "schema": "boarddoctor/board@1",
+  "name": "stm32f103-mini",
+  "mcu": "U1",
+  "source": {
+    "note": "示例板：STM32F103RCT6 + USB转串口 + OLED 接口 + 8MHz 晶振 + 复位/BOOT 电路。字段是 W3 之前的人工构造，用于锁定数据契约，不是从 .eprj3 导出的真实数据。"
+  },
+  "parts": [
+    { "designator": "U1", "value": "STM32F103RCT6", "device": "STM32F103RCT6", "footprint": "LQFP-64", "lcsc": "C8323" },
+    { "designator": "U2", "value": "CH340C", "device": "CH340C", "footprint": "SOP-16", "lcsc": "C84681" },
+    { "designator": "U3", "value": "ME6211C33M5G", "device": "ME6211", "footprint": "SOT-23-5", "lcsc": "C82942" },
+    { "designator": "D1", "value": "LED-RED", "device": "LED", "footprint": "0603", "lcsc": "C2286" },
+    { "designator": "R1", "value": "1k", "device": "RES", "footprint": "0603", "lcsc": "C21190" },
+    { "designator": "R2", "value": "10k", "device": "RES", "footprint": "0603", "lcsc": "C25804" },
+    { "designator": "R3", "value": "10k", "device": "RES", "footprint": "0603", "lcsc": "C25804" },
+    { "designator": "R4", "value": "4.7k", "device": "RES", "footprint": "0603", "lcsc": "C23162" },
+    { "designator": "R5", "value": "4.7k", "device": "RES", "footprint": "0603", "lcsc": "C23162" },
+    { "designator": "C1", "value": "100nF", "device": "CAP", "footprint": "0603", "lcsc": "C14663" },
+    { "designator": "C2", "value": "20pF", "device": "CAP", "footprint": "0603", "lcsc": "C1548" },
+    { "designator": "C3", "value": "20pF", "device": "CAP", "footprint": "0603", "lcsc": "C1548" },
+    { "designator": "C4", "value": "100nF", "device": "CAP", "footprint": "0603", "lcsc": "C14663" },
+    { "designator": "C5", "value": "100nF", "device": "CAP", "footprint": "0603", "lcsc": "C14663" },
+    { "designator": "C6", "value": "1uF", "device": "CAP", "footprint": "0603", "lcsc": "C15849" },
+    { "designator": "C7", "value": "1uF", "device": "CAP", "footprint": "0603", "lcsc": "C15849" },
+    { "designator": "Y1", "value": "8MHz", "device": "CRYSTAL", "footprint": "3225", "lcsc": "C115962" },
+    { "designator": "SW1", "value": "RESET", "device": "SW-PUSH", "footprint": "3x4", "lcsc": "C318884" },
+    { "designator": "J1", "value": "OLED-4P", "device": "HEADER-4", "footprint": "2.54-4P", "lcsc": "C124375" }
+  ],
+  "nets": [
+    { "name": "5V", "pins": ["U2.16", "U3.3"], "power": true },
+    { "name": "3V3", "pins": ["U3.1", "R3.2", "R4.2", "R5.2", "U1.19", "U1.32", "U1.48", "U1.64", "U1.13", "C4.1", "C5.1", "C6.1", "C7.1", "J1.1"], "power": true },
+    { "name": "GND", "pins": ["U3.2", "C1.2", "C2.2", "C3.2", "C4.2", "C5.2", "C6.2", "C7.2", "SW1.2", "R2.2", "R1.2", "J1.4", "U1.18", "U1.31", "U1.47", "U1.63", "U1.12", "U2.15"], "power": true },
+    { "name": "USB_TXD", "pins": ["U2.2", "U1.43"], "power": false },
+    { "name": "USB_RXD", "pins": ["U2.3", "U1.42"], "power": false },
+    { "name": "I2C_SCL", "pins": ["U1.58", "R4.1", "J1.2"], "power": false },
+    { "name": "I2C_SDA", "pins": ["U1.59", "R5.1", "J1.3"], "power": false },
+    { "name": "NRST", "pins": ["U1.7", "R3.1", "C1.1", "SW1.1"], "power": false },
+    { "name": "BOOT0", "pins": ["U1.60", "R2.1"], "power": false },
+    { "name": "OSC_IN", "pins": ["U1.5", "Y1.1", "C2.1"], "power": false },
+    { "name": "OSC_OUT", "pins": ["U1.6", "Y1.2", "C3.1"], "power": false },
+    { "name": "LED_CTRL", "pins": ["U1.2", "D1.1"], "power": false },
+    { "name": "LED_A", "pins": ["D1.2", "R1.1"], "power": false }
+  ]
+}
