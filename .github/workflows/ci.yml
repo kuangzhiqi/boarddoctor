@@ -27,6 +27,13 @@ jobs:
         run: python -m boarddoctor check tests\fixtures\case_a\board.json --firmware tests\fixtures\case_a\fw-ok.json
 
       - name: 案例 B（应当报错，退出码 1）
+        shell: pwsh
         run: |
           python -m boarddoctor check tests\fixtures\case_a\board.json --firmware tests\fixtures\case_a\fw-bad.json
-          if ($LASTEXITCODE -ne 1) { exit 1 }
+          $code = $LASTEXITCODE
+          if ($code -ne 1) {
+            Write-Error "期望退出码 1，实际是 $code"
+            exit 1
+          }
+          Write-Host "退出码 1，符合预期"
+          exit 0
